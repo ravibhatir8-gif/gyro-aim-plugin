@@ -1,0 +1,14 @@
+name: Build PS4 Plugin
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: openorbis/ps4-toolchain
+    steps:
+      - uses: actions/checkout@v4
+      - run: make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gyro-aim-plugin
+          path: build/prx_final/gyro_aim.prx
+          
