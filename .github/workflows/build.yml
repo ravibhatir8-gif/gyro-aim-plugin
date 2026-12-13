@@ -5,8 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker run --rm -v "$PWD":/src openorbis/ps4-toolchain make
+      - run: docker run --rm -v "$PWD":/src -w /src openorbis/ps4-toolchain make
       - uses: actions/upload-artifact@v4
         with:
           name: gyro-aim-plugin
           path: build/prx_final/gyro_aim.prx
+          
