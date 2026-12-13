@@ -5,9 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          git clone https://github.com /tmp/sdk
-          docker run --rm -v "$PWD":/src -v /tmp/sdk:/sdk -e GOLDHEN_SDK=/sdk -w /src openorbis/ps4-toolchain make
+      - uses: actions/checkout@v4
+        with:
+          repository: GoldHEN/GoldHEN_Plugins_SDK
+          path: sdk
+      - run: docker run --rm -v "$PWD":/src -v "$PWD/sdk":/sdk -e GOLDHEN_SDK=/sdk -w /src openorbis/ps4-toolchain make
       - uses: actions/upload-artifact@v4
         with:
           name: gyro-aim-plugin
